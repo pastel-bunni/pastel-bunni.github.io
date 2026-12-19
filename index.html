@@ -140,6 +140,10 @@ footer p{margin:18px 0 0}
   { name: "Instagram", url: "https://instagram.com/backalleybodydump" },
   { name: "Discord", url: "https://discordapp.com/users/1000383513691951204 " },
   ];
+  $("socials").innerHTML = SOCIALS.map(function (s) {
+  return '<a class="pill social" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>';
+  }).join("");
+  $("copy").textContent = "\u00A9 2026 Pastel Bunni";
   if (EMAIL) {
   $("contact").hidden = false;
   $("mail").href = "mailto:" + EMAIL;
