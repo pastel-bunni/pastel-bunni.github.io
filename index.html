@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Portfolio</title>
+<title>My Websites</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
@@ -80,7 +80,9 @@ footer{margin-top:60px;color:rgba(255,255,255,.85);font-size:.9rem}
 @media (max-width:480px){.go,.ghost{width:100%}}
 .mailpill{width:auto;height:auto;min-height:72px;padding:20px 48px;font-size:1.6rem;border-radius:999px;overflow-wrap:anywhere}
 #contact .aboutBox{padding:40px 28px}
-</style>
+.socials{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.social{width:auto;height:42px;padding:0 20px;font-size:.9rem}
+footer p{margin:18px 0 0}
 </style>
 </head>
 <body>
@@ -105,12 +107,15 @@ footer{margin-top:60px;color:rgba(255,255,255,.85);font-size:.9rem}
     <div class="glass aboutBox"><a class="pill mailpill" id="mail"></a></div>
   </section>
 
-  <footer id="foot"></footer>
+  <footer>
+  <div class="socials" id="socials"></div>
+  <p id="copy"></p>
+</footer>
 </main>
 
 <script>
 (function () {
-  var TITLE = "My Portfolio";
+  var TITLE = "My Websites";
   var TAGLINE = "hi c:";
   var ABOUT = "I mainly just make websites to test myself and learn new stuff tbh.";
   var SKILLS = ["HTML", "CSS", "JavaScript"];
@@ -130,7 +135,11 @@ footer{margin-top:60px;color:rgba(255,255,255,.85);font-size:.9rem}
   $("tagline").textContent = TAGLINE;
   $("aboutText").textContent = ABOUT;
   $("skills").innerHTML = SKILLS.map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
-  $("foot").textContent = "\u00A9 2026";
+  var SOCIALS = [
+  { name: "GitHub", url: "https://github.com/pastel-bunni" }
+  { name: "Instagram", url: "https://instagram.com/backalleybodydump" }
+  { name: "Discord", url: "https://discordapp.com/users/1000383513691951204 " }
+  ];
   if (EMAIL) {
   $("contact").hidden = false;
   $("mail").href = "mailto:" + EMAIL;
