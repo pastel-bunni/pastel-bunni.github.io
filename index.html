@@ -28,13 +28,13 @@ h2{margin:0 0 22px;font-weight:800;font-size:clamp(1.8rem,5vw,2.6rem);color:#fff
 .lede{margin:16px auto 0;max-width:34ch;font-size:1.15rem;color:var(--soft)}
 section{margin-top:64px;scroll-margin-top:20px}
 
-/* shared glass */
+
 .glass{position:relative;border-radius:24px;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
   border:1px solid rgba(255,255,255,.28);box-shadow:0 0 20px rgba(255,255,255,.08),0 20px 60px rgba(0,0,0,.25)}
 .glass::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
   background:linear-gradient(135deg,rgba(255,255,255,.25) 0%,rgba(255,255,255,.08) 20%,transparent 45%)}
 
-/* buttons */
+
 .controls{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:34px}
 button,.pill{font:inherit;cursor:pointer;border:0}
 button:focus-visible,.pill:focus-visible{outline:3px solid #fff;outline-offset:4px}
@@ -49,7 +49,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   box-shadow:0 0 30px rgba(255,105,180,.45),0 0 60px rgba(255,105,180,.25),0 0 120px rgba(255,105,180,.15),0 20px 50px rgba(0,0,0,.25)}
 .go:active:not(:disabled),.ghost:active:not(:disabled){transform:translateY(-1px)}
 
-/* project cards */
+
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:left}
 .proj{padding:18px;display:flex;flex-direction:column;gap:12px;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
 .proj:hover,.proj.pick{transform:translateY(-4px);border-color:rgba(255,105,180,.7);
@@ -105,19 +105,18 @@ footer{margin-top:60px;color:rgba(255,255,255,.85);font-size:.9rem}
 
 <script>
 (function () {
-  /* ===== EDIT YOUR DETAILS HERE ===== */
   var TITLE = "My Websites";
   var TAGLINE = "Everything I’ve built, all in one place.";
   var ABOUT = "I make websites for fun and for projects. Some are finished, some are still being worked on, and I’m always starting something new.";
   var SKILLS = ["HTML", "CSS", "JavaScript"];
-  var EMAIL = "";   /* e.g. "me@example.com". Leave empty to hide Contact */
-  /* Each site: name, desc, tags, url ("" if none yet), img (screenshot file, optional) */
+  var EMAIL = "";
+
   var SITES = [
-    { name: "Media Studies project website", desc: "website for a fictional magazine, dark gothic theme and embeds etc etc.", tags: ["HTML","CSS", "JavaScript"], url: "", img: "" },
-    { name: "Shitty spin the wheel i made", desc: "spin the wheel and hope to win ig, self explanatory", tags: ["HTML", "JavaScript"], url: "", img: "" },
-    { name: "Theo gay", desc: "made for shits and giggles ig", tags: ["HTML", "JavaScript"], url: "", img: "" }
+    { name: "Media Studies project website", desc: "website for a fictional magazine, dark gothic theme and embeds etc etc.", tags: ["HTML","CSS", "JavaScript"], url: "https://pastel-bunni.github.io/mediaproject-website-backup/", img: "" },
+    { name: "Shitty spin the wheel i made", desc: "spin the wheel and hope to win ig, self explanatory", tags: ["HTML", "JavaScript"], url: "https://pastel-bunni.github.io/shittyspinwheel3/", img: "" },
+    { name: "Theo gay", desc: "made for shits and giggles ig", tags: ["HTML", "JavaScript"], url: "https://pastel-bunni.github.io/theososogay/", img: "" }
   ];
-  /* ================================== */
+
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { var d = document.createElement("div"); d.textContent = String(s); return d.innerHTML.replace(/"/g, "\u0026quot;"); }
