@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Websites</title>
+<title>My Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
@@ -78,26 +78,31 @@ footer{margin-top:60px;color:rgba(255,255,255,.85);font-size:.9rem}
 @media (max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.grid{grid-template-columns:1fr}}
 @media (max-width:480px){.go,.ghost{width:100%}}
+.mailpill{width:auto;height:auto;min-height:72px;padding:20px 48px;font-size:1.6rem;border-radius:999px;overflow-wrap:anywhere}
+#contact .aboutBox{padding:40px 28px}
+</style>
 </style>
 </head>
 <body>
 <main>
   <h1 id="title"></h1>
   <p class="lede" id="tagline"></p>
+  
+  <section id="about">
+    <h2>About</h2>
+    <div class="glass aboutBox"><p id="aboutText"></p><div class="skills" id="skills"></div></div>
+  </section>
 
   <section id="work">
     <h2>All my sites</h2>
     <div class="grid" id="grid"></div>
   </section>
 
-  <section id="about">
-    <h2>About</h2>
-    <div class="glass aboutBox"><p id="aboutText"></p><div class="skills" id="skills"></div></div>
-  </section>
+
 
   <section id="contact" hidden>
     <h2>Contact</h2>
-    <a class="pill" id="mail" style="margin:0 auto">Get in touch</a>
+    <div class="glass aboutBox"><a class="pill mailpill" id="mail"></a></div>
   </section>
 
   <footer id="foot"></footer>
@@ -105,10 +110,10 @@ footer{margin-top:60px;color:rgba(255,255,255,.85);font-size:.9rem}
 
 <script>
 (function () {
-  var TITLE = "My Websites";
+  var TITLE = "My Portfolio";
   var TAGLINE = "hi c:";
   var ABOUT = "I mainly just make websites to test myself and learn new stuff tbh.";
-  var SKILLS = "";
+  var SKILLS = ["HTML", "CSS", "JavaScript"];
   var EMAIL = "pastel.bunni94@gmail.com";
 
   var SITES = [
@@ -126,7 +131,11 @@ footer{margin-top:60px;color:rgba(255,255,255,.85);font-size:.9rem}
   $("aboutText").textContent = ABOUT;
   $("skills").innerHTML = SKILLS.map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
   $("foot").textContent = "\u00A9 2026";
-  if (EMAIL) { $("contact").hidden = false; $("mail").href = "mailto:" + EMAIL; }
+  if (EMAIL) {
+  $("contact").hidden = false;
+  $("mail").href = "mailto:" + EMAIL;
+  $("mail").textContent = EMAIL;
+}
 
   $("grid").innerHTML = SITES.map(function (s, i) {
     var shot = s.img ? '<img src="' + esc(s.img) + '" alt="' + esc(s.name) + ' screenshot">' : esc(s.name);
