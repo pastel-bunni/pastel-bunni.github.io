@@ -124,7 +124,7 @@ footer p{margin:18px 0 0}
   var SITES = [
     { name: "Media Studies project website", desc: "website for a fictional magazine, dark gothic theme and embeds etc etc.", tags: ["HTML","CSS", "JavaScript"], url: "https://pastel-bunni.github.io/mediaproject-website-backup/", img: "image_2026-12-19_212029542.png" },
     { name: "Shitty spin the wheel i made", desc: "spin the wheel and hope to win ig, self explanatory", tags: ["HTML", "JavaScript"], url: "https://pastel-bunni.github.io/shittyspinwheel3/", img: "lets-go-gambling.gif" },
-    { name: "Theo gay", desc: "made for shits and giggles ig", tags: ["HTML", "JavaScript"], url: "https://pastel-bunni.github.io/theososogay/", img: "images.png" }
+    { name: "Theo gay", desc: "made for shits and giggles ig", tags: ["HTML", "CSS"], url: "https://pastel-bunni.github.io/theososogay/", img: "images.png" }
   ];
 
 
@@ -143,7 +143,7 @@ footer p{margin:18px 0 0}
   $("socials").innerHTML = SOCIALS.map(function (s) {
   return '<a class="pill social" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>';
   }).join("");
-  $("copy").textContent = "\u00A9 2026 Pastel Bunni";
+  $("copy").textContent = "\u00A9 2026 Pastel";
   if (EMAIL) {
   $("contact").hidden = false;
   $("mail").href = "mailto:" + EMAIL;
