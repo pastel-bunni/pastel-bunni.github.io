@@ -1,145 +1,142 @@
 <!DOCTYPE html>
-<hmtl land="en">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Theo super gay big gay homo</title>
-  <link rel="icon" href="/pf-1.jpg" type="image/png">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Websites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<style>
+@font-face{font-family:"MochiBold";src:url("mochibold.ttf") format("truetype");font-weight:normal;font-style:normal}
+:root{--h:88px;--pink:#FFD1E3;--soft:#ffffff;--glow:255,105,180}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--pink);scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;color:#fff;line-height:1.5;
+  font-family:"MochiBold","Bricolage Grotesque",sans-serif;
+  background-image:url("59f3bb80372b7bc47f9859ee8877e2c9.gif"),linear-gradient(160deg,#ffc9e9 0%,#ff8fcf 55%,#ff74c8 100%);
+  background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;
+  position:relative;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{width:100%;max-width:1280px;margin:0 auto;padding:56px 20px 40px;text-align:center;position:relative;z-index:1}
+h1{margin:0;font-weight:800;font-size:clamp(2.5rem,8vw,4.6rem);line-height:.98;letter-spacing:-.025em;color:#fff;
+  text-shadow:0 4px 10px rgba(255,105,180,.6),0 8px 20px rgba(255,105,180,.4)}
+h2{margin:0 0 22px;font-weight:800;font-size:clamp(1.8rem,5vw,2.6rem);color:#fff;text-shadow:0 4px 10px rgba(255,105,180,.6),0 8px 20px rgba(255,105,180,.4)}
+.lede{margin:16px auto 0;max-width:34ch;font-size:1.15rem;color:var(--soft)}
+section{margin-top:64px;scroll-margin-top:20px}
+
+/* shared glass */
+.glass{position:relative;border-radius:24px;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  border:1px solid rgba(255,255,255,.28);box-shadow:0 0 20px rgba(255,255,255,.08),0 20px 60px rgba(0,0,0,.25)}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.25) 0%,rgba(255,255,255,.08) 20%,transparent 45%)}
+
+/* buttons */
+.controls{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+button,.pill{font:inherit;cursor:pointer;border:0}
+button:focus-visible,.pill:focus-visible{outline:3px solid #fff;outline-offset:4px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.go,.ghost,.pill{width:190px;height:58px;border-radius:999px;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:1rem;text-shadow:0 0 8px rgba(255,105,180,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 15px rgba(255,105,180,.15),0 8px 24px rgba(0,0,0,.2);
+  transition:all .25s ease;position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.go::before,.ghost::before,.pill::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,.1) 20%,transparent 45%)}
+.go:hover:not(:disabled),.ghost:hover:not(:disabled),.pill:hover{transform:translateY(-4px);background:rgba(255,255,255,.14);border-color:rgba(255,105,180,.7);
+  box-shadow:0 0 30px rgba(255,105,180,.45),0 0 60px rgba(255,105,180,.25),0 0 120px rgba(255,105,180,.15),0 20px 50px rgba(0,0,0,.25)}
+.go:active:not(:disabled),.ghost:active:not(:disabled){transform:translateY(-1px)}
+
+/* project cards */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:left}
+.proj{padding:18px;display:flex;flex-direction:column;gap:12px;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.proj:hover,.proj.pick{transform:translateY(-4px);border-color:rgba(255,105,180,.7);
+  box-shadow:0 0 30px rgba(255,105,180,.45),0 0 60px rgba(255,105,180,.25),0 20px 50px rgba(0,0,0,.25)}
+.proj.pick{animation:pop 2.6s ease-out}
+@keyframes pop{0%,55%{box-shadow:0 0 25px rgba(255,158,216,.9),0 0 70px rgba(255,158,216,.6)}100%{}}
+.proj>*{position:relative}
+.shot{aspect-ratio:16/10;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;
+  font-weight:700;font-size:1.1rem;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-left:6px solid #ff8fcf}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;margin:-14px}
+.proj h3{margin:0;font-size:1.15rem;overflow-wrap:anywhere}
+.proj p{margin:0;color:rgba(255,255,255,.88);flex:1;font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:.8rem;padding:3px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08)}
+.links{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.links .pill{width:auto;height:42px;padding:0 18px;font-size:.9rem}
+.soon{font-size:.9rem;color:rgba(255,255,255,.8)}
+#about .glass,#contact{max-width:780px;margin-left:auto;margin-right:auto}
+.aboutBox{padding:28px;text-align:center}
+.aboutBox p{position:relative;margin:0 auto;max-width:52ch;font-size:1.1rem}
+.skills{position:relative;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.skills span{font-size:.9rem;padding:5px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08)}
+footer{margin-top:60px;color:rgba(255,255,255,.85);font-size:.9rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+@media (max-width:480px){.go,.ghost{width:100%}}
+</style>
 </head>
 <body>
+<main>
+  <h1 id="title"></h1>
+  <p class="lede" id="tagline"></p>
 
-  <div class="animated-rainbow">
-    <h1>theo super gay so gay crazy homo</h1>
-    </div>
-  
-  
- 
-  <button id="menuBtn">gay MENU</button>
+  <section id="work">
+    <h2>All my sites</h2>
+    <div class="grid" id="grid"></div>
+  </section>
 
- 
-  <div id="navbar">
-    <a href="https://www.stonewall.org.uk/" class="nav-item" style="background-image: url('bg1.jpg');">stonewall</a>
-  </div>
+  <section id="about">
+    <h2>About</h2>
+    <div class="glass aboutBox"><p id="aboutText"></p><div class="skills" id="skills"></div></div>
+  </section>
 
-  <script>
-    const navbar = document.getElementById('navbar');
-    const menuBtn = document.getElementById('menuBtn');
+  <section id="contact" hidden>
+    <h2>Contact</h2>
+    <a class="pill" id="mail" style="margin:0 auto">Get in touch</a>
+  </section>
 
-    menuBtn.addEventListener('click', () => {
-      if (navbar.style.width === '400px') {
-        navbar.style.width = '0';
-      } else {
-        navbar.style.width = '400px';
-      }
-    });
-  </script>
-  <br>
-      <br>
+  <footer id="foot"></footer>
+</main>
 
-   <div class="animated-rainbow">
-<h2> please scroll down </h2>
-     </div>
-  <br>
-  <section id="featuredCovers">
-  <div class="cover">
-  <img src="theo.jpg" alt="theo who is well gay">
-    </div>
-     <div class="animated-rainbow">
-  <h2>this is theo he is gay</h2>
-   <br>
-   <br>
-    <h2>please pray for theo that he dies swiftly</h2>
-</div>
-    </section>
-    <br>
-   <br>
-    <br>
-   <br>
-  <div class="animated-rainbow">
-<h2> how do we know he is gay? </h2>
-    </div>
-  <section id="featuredCovers">
-  <div class="featuredCovers" style="text-align: center">
-   <img src="apple-musi.jpg" style="width: 55vw; min-width: 330px;" align="center" alt="why theo is well gay">
-       </section>
-       <br>
-   <br>
-    <div class="animated-rainbow">
-  <h2> he is so gay because he uses apple music, super duper mega gay </h2>
- </div>
-         <br>
-   <br>
-    <br>
-   <br>
-    <br>
-   <br>
-    <br>
-   <br>
-    <br>
-   <br>
-    <br>
-   <br>
-     <div class="animated-rainbow">
-    <h2> wat can we do to help theo? </h2>
-    </div>
-        <section id="featuredCovers">
-  <div class="featuredCovers" style="text-align: center">
-   <img src="confused.webp" style="width: 55vw; min-width: 330px;" align="center" alt="man confused at theos gayness">
-       </section>
-         <br>
-   <br>
-    <br>
-   <br>
-    <br>
-   <br>
-    <br>
-   <br>
-    <br>
-   <br>
-    <br>
-   <br>
-         <div class="animated-rainbow">
-    <h2> theo must leave the country and move to one that is more accepting of gay people, like north korea for example </h2>
-    </div>
-    <section id="featuredCovers">
-  <div class="featuredCovers" style="text-align: center">
-   <img src="kim.webp" style="width: 55vw; min-width: 330px;" align="center" alt="supreme leader Kim Jong Un">
-       </section>
-       <br>
-
-         <div class="animated-rainbow">
-    <h2> we will miss theo but we hope he is loved an accepted in north korea by Kim Jong Un and that he will beome very korean like bts </h2>
-    </div>
-    <br>
-  
-<footer id="pageFooter">
-  © 2026 gay theo. All rights reserved.
-
- 
-  <div id="newsletter">
-    <input type="email" id="emailInput" placeholder="Enter your email">
-    <button id="subscribeBtn">please support theo in his gayness</button>
-    <p id="confirmationMsg" style="display:none;">you have chosen to support theo</p>
-  </div>
-</footer>  
-  
-  
 <script>
-const subscribeBtn = document.getElementById('subscribeBtn');
-const emailInput = document.getElementById('emailInput');
+(function () {
+  /* ===== EDIT YOUR DETAILS HERE ===== */
+  var TITLE = "My Websites";
+  var TAGLINE = "Everything I’ve built, all in one place.";
+  var ABOUT = "I make websites for fun and for projects. Some are finished, some are still being worked on, and I’m always starting something new.";
+  var SKILLS = ["HTML", "CSS", "JavaScript"];
+  var EMAIL = "";   /* e.g. "me@example.com". Leave empty to hide Contact */
+  /* Each site: name, desc, tags, url ("" if none yet), img (screenshot file, optional) */
+  var SITES = [
+    { name: "Media Studies project website", desc: "website for a fictional magazine, dark gothic theme and embeds etc etc.", tags: ["HTML","CSS", "JavaScript"], url: "", img: "" },
+    { name: "Shitty spin the wheel i made", desc: "spin the wheel and hope to win ig, self explanatory", tags: ["HTML", "JavaScript"], url: "", img: "" },
+    { name: "Theo gay", desc: "made for shits and giggles ig", tags: ["HTML", "JavaScript"], url: "", img: "" }
+  ];
+  /* ================================== */
 
-subscribeBtn.addEventListener('click', () => {
-  const email = emailInput.value;
-  if (email) {
-    emailInput.value = "you have chosen to support theo";
-    emailInput.disabled = false;             
-  } else {
-    alert('Please enter a valid email');
-  }
-});
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { var d = document.createElement("div"); d.textContent = String(s); return d.innerHTML.replace(/"/g, "\u0026quot;"); }
+
+  $("title").textContent = TITLE;
+  $("tagline").textContent = TAGLINE;
+  $("aboutText").textContent = ABOUT;
+  $("skills").innerHTML = SKILLS.map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
+  $("foot").textContent = "\u00A9 2026";
+  if (EMAIL) { $("contact").hidden = false; $("mail").href = "mailto:" + EMAIL; }
+
+  $("grid").innerHTML = SITES.map(function (s, i) {
+    var shot = s.img ? '<img src="' + esc(s.img) + '" alt="' + esc(s.name) + ' screenshot">' : esc(s.name);
+    var live = s.url ? '<a class="pill" href="' + esc(s.url) + '" target="_blank" rel="noopener">Visit site</a>' : '<span class="soon">Link coming soon</span>';
+    return '<article class="proj glass" id="proj' + i + '"><div class="shot">' + shot + '</div><h3>' + esc(s.name) + '</h3><p>' + esc(s.desc) + '</p>' +
+      '<div class="tags">' + s.tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + '</div><div class="links">' + live + '</div></article>';
+  }).join("");
+
+})();
 </script>
-    
 </body>
-
 </html>
