@@ -83,9 +83,9 @@ footer{margin-top:60px;color:rgba(255,255,255,.85);font-size:.9rem}
 .socials{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .social{width:auto;height:42px;padding:0 20px;font-size:.9rem}
 footer p{margin:18px 0 0}
-.avatar{width:150px;height:150px;margin:30px auto 0;border-radius:50%;overflow:hidden;position:relative;border:3px solid rgba(255,255,255,.7);
-  box-shadow:0 0 25px rgba(255,105,180,.5),0 0 60px rgba(255,105,180,.25),0 12px 30px rgba(0,0,0,.25)}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar{width:clamp(180px,48vw,230px);aspect-ratio:1;margin:30px auto 0;filter:drop-shadow(0 0 14px rgba(255,105,180,.6)) drop-shadow(0 10px 20px rgba(0,0,0,.25))}
+.avatar .frame{width:100%;height:100%;padding:4px;background:rgba(255,255,255,.8);clip-path:url(#avatarClip)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;clip-path:url(#avatarClip)}
 </style>
 </head>
 <body>
@@ -125,7 +125,7 @@ footer p{margin:18px 0 0}
   var SKILLS = ["HTML", "CSS", "JavaScript", "Py"];
   var EMAIL = "pastel.bunni94@gmail.com";
   var PROFILE = "image_2026-12-21_074811863.png";
-
+  var SHAPE = "heart";
   var SITES = [
     { name: "My Portfolio", desc: "this where you are right now :3", tags: ["HTML", "CSS", "JavaScript"], url: "https://pastel-bunni.github.io/", code: "https://github.com/pastel-bunni/pastel-bunni.github.io", img: "c8c12196ab55ce33d6216f248608ee68.jpg" },
     { name: "Magazine website", desc: "Fictional gothic magazine site with a dark theme, embedded media and a layout designed to feel like a real publication.", tags: ["HTML","CSS", "JavaScript", "PY"], url: "https://pastel-bunni.github.io/mediaproject-website-backup/", code: "https://github.com/pastel-bunni/mediaproject-website-backup", img: "image_2026-12-19_212029542.png" },
@@ -142,10 +142,40 @@ footer p{margin:18px 0 0}
 
   $("title").textContent = TITLE;
   $("tagline").textContent = TAGLINE;
+  var qs = (location.search.match(/[?&]shape=([a-z]+)/) || [])[1];
+  if (qs) SHAPE = qs; 
+  function shapePath(name) {
+    var pts = [], N = 200, i, t, r, x, y, minX = 9, maxX = -9, minY = 9, maxY = -9, k, w, h;
+    for (i = 0; i < N; i++) {
+      t = i / N * Math.PI * 2;
+      if (name === "heart") {
+        x = 16 * Math.pow(Math.sin(t), 3);
+        y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      } else {
+        if (name === "flower") r = .43 + .07 * Math.cos(8 * t);
+        else if (name === "blob") r = .42 + .04 * Math.cos(3 * t + 1) + .03 * Math.cos(5 * t + 2) + .02 * Math.cos(2 * t);
+        else if (name === "star") { k = (t / (Math.PI * 2) * 10) % 2; r = .5 - .25 * (k < 1 ? k : 2 - k); }
+        else if (name === "squircle") r = .5 / Math.pow(Math.pow(Math.abs(Math.cos(t)), 4) + Math.pow(Math.abs(Math.sin(t)), 4), .25);
+        else r = .5;
+        x = r * Math.sin(t); y = -r * Math.cos(t);
+      }
+      pts.push([x, y]);
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    }
+    w = maxX - minX; h = maxY - minY; k = 1 / Math.max(w, h);
+    return "M" + pts.map(function (p) {
+      return ((p[0] - minX) * k + (1 - w * k) / 2).toFixed(4) + "," + ((p[1] - minY) * k + (1 - h * k) / 2).toFixed(4);
+    }).join("L") + "Z";
+  }
   if (PROFILE) {
     var im = new Image();
     im.alt = "Profile picture";
-    im.onload = function () { $("avatar").appendChild(im); $("avatar").hidden = false; };
+    im.onload = function () {
+      document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="avatarClip" clipPathUnits="objectBoundingBox"><path d="' + shapePath(SHAPE) + '"/></clipPath></svg>');
+      $("avatar").innerHTML = '<div class="frame"></div>';
+      $("avatar").firstChild.appendChild(im);
+      $("avatar").hidden = false;
+    };
     im.src = PROFILE;
   }
   $("aboutText").textContent = ABOUT;
