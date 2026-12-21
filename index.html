@@ -83,12 +83,16 @@ footer{margin-top:60px;color:rgba(255,255,255,.85);font-size:.9rem}
 .socials{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .social{width:auto;height:42px;padding:0 20px;font-size:.9rem}
 footer p{margin:18px 0 0}
+.avatar{width:150px;height:150px;margin:30px auto 0;border-radius:50%;overflow:hidden;position:relative;border:3px solid rgba(255,255,255,.7);
+  box-shadow:0 0 25px rgba(255,105,180,.5),0 0 60px rgba(255,105,180,.25),0 12px 30px rgba(0,0,0,.25)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
 <main>
   <h1 id="title"></h1>
   <p class="lede" id="tagline"></p>
+  <div class="avatar" id="avatar" hidden></div>
   
   <section id="about">
     <h2>About</h2>
@@ -120,6 +124,7 @@ footer p{margin:18px 0 0}
   var ABOUT = "I've been making websites for about 2 years now, and I have experience in the below coding languages:";
   var SKILLS = ["HTML", "CSS", "JavaScript", "Py"];
   var EMAIL = "pastel.bunni94@gmail.com";
+  var PROFILE = "profile.jpg";
 
   var SITES = [
     { name: "My Portfolio", desc: "this where you are right now :3", tags: ["HTML", "CSS", "JavaScript"], url: "https://pastel-bunni.github.io/", code: "https://github.com/pastel-bunni/pastel-bunni.github.io", img: "c8c12196ab55ce33d6216f248608ee68.jpg" },
@@ -137,6 +142,12 @@ footer p{margin:18px 0 0}
 
   $("title").textContent = TITLE;
   $("tagline").textContent = TAGLINE;
+  if (PROFILE) {
+    var im = new Image();
+    im.alt = "Profile picture";
+    im.onload = function () { $("avatar").appendChild(im); $("avatar").hidden = false; };
+    im.src = PROFILE;
+  }
   $("aboutText").textContent = ABOUT;
   $("skills").innerHTML = SKILLS.map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
   var SOCIALS = [
