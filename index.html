@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
 <style>
 @font-face{font-family:"MochiBold";src:url("mochibold.ttf") format("truetype");font-weight:normal;font-style:normal}
-:root{--h:88px;--pink:#FFD1E3;--soft:#ffffff;--glow:255,105,180}
+:root{--pfp:clamp(180px,48vw,230px);--h:88px;--pink:#FFD1E3;--soft:#ffffff;--glow:255,105,180}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--pink);scroll-behavior:smooth}
 body{
@@ -83,7 +83,10 @@ footer{margin-top:60px;color:rgba(255,255,255,.85);font-size:.9rem}
 .socials{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .social{width:auto;height:42px;padding:0 20px;font-size:.9rem}
 footer p{margin:18px 0 0}
-.avatar{width:clamp(200px,52vw,270px);aspect-ratio:1;margin:30px auto 0;filter:drop-shadow(0 0 14px rgba(255,105,180,.6)) drop-shadow(0 10px 20px rgba(0,0,0,.25))}
+.pfpBox{width:calc(var(--pfp) + 56px);max-width:100%;margin:18px auto 0;padding:14px 20px;border-radius:20px;text-align:center}
+.pfpBox p{position:relative;margin:0;font-size:1.15rem}
+.pfpBox .sub{margin-top:2px;font-size:.9rem;color:rgba(255,255,255,.85)}
+.avatar{width:var(--pfp);aspect-ratio:1;margin:30px auto 0;filter:drop-shadow(0 0 14px rgba(255,105,180,.6)) drop-shadow(0 10px 20px rgba(0,0,0,.25))}
 .avatar .frame{width:100%;height:100%;padding:4px;background:rgba(255,255,255,.8);clip-path:url(#avatarClip)}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block;clip-path:url(#avatarClip)}
 </style>
@@ -93,6 +96,7 @@ footer p{margin:18px 0 0}
   <h1 id="title"></h1>
   <p class="lede" id="tagline"></p>
   <div class="avatar" id="avatar" hidden></div>
+  <div class="glass pfpBox" id="pfpBox" hidden><p id="pfpName"></p><p class="sub" id="pfpSub" hidden></p></div>
   
   <section id="about">
     <h2>About</h2>
@@ -125,7 +129,9 @@ footer p{margin:18px 0 0}
   var SKILLS = ["HTML", "CSS", "JavaScript", "Py"];
   var EMAIL = "pastel.bunni94@gmail.com";
   var PROFILE = "image_2026-12-21_074811863.png";
-  var SHAPE = "gravestone"; // gravestone, circle, squircle, flower, heart, star or blob
+  var SHAPE = "heart"; 
+  var NAME = "^ this is my fav wrestler :3 ^";
+  var NAME_SUB = ""; 
 
   var SITES = [
     { name: "My Portfolio", desc: "this where you are right now :3", tags: ["HTML", "CSS", "JavaScript"], url: "https://pastel-bunni.github.io/", code: "https://github.com/pastel-bunni/pastel-bunni.github.io", img: "c8c12196ab55ce33d6216f248608ee68.jpg" },
@@ -143,10 +149,15 @@ footer p{margin:18px 0 0}
 
   $("title").textContent = TITLE;
   $("tagline").textContent = TAGLINE;
+  if (NAME) {
+    $("pfpName").textContent = NAME;
+    if (NAME_SUB) { $("pfpSub").textContent = NAME_SUB; $("pfpSub").hidden = false; }
+    $("pfpBox").hidden = false;
+  }
   var qs = (location.search.match(/[?&]shape=([a-z]+)/) || [])[1];
-  if (qs) SHAPE = qs; // try a shape by adding ?shape=heart to the address
+  if (qs) SHAPE = qs; 
   function shapePath(name) {
-    if (name === "gravestone") return "M0,1L0,.375A.5,.375 0 0 1 1,.375L1,1Z"; // arched top, flat bottom, for a 3:4 box
+    if (name === "gravestone") return "M0,1L0,.375A.5,.375 0 0 1 1,.375L1,1Z"; 
     var pts = [], N = 200, i, t, r, x, y, minX = 9, maxX = -9, minY = 9, maxY = -9, k, w, h;
     for (i = 0; i < N; i++) {
       t = i / N * Math.PI * 2;
