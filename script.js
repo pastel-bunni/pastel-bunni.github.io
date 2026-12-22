@@ -110,30 +110,36 @@
   });
 })();
 
-/* graveyard background with light rain */
 (function () {
-  function stones(y, scale, fill, xs) {
-    return '<g fill="' + fill + '">' + xs.map(function (x, i) {
+  function back(x) { return 610 + 22 * Math.sin(x / 170); }
+  function front(x) { return 705 + 16 * Math.sin(x / 230 + 2); }
+  function hill(f, fill) {
+    var d = "M0 800";
+    for (var x = 0; x <= 1200; x += 20) d += "L" + x + " " + f(x).toFixed(1);
+    return '<path fill="' + fill + '" d="' + d + 'L1200 800Z"/>';
+  }
+  function stones(f, scale, fill, edge, xs) {
+    return xs.map(function (x, i) {
       var d = i % 3 === 1
-        ? "M-8 0V-60H-30V-78H-8V-102H8V-78H30V-60H8V0Z"
-        : "M-28 0V-55Q-28 -88 0 -88Q28 -88 28 -55V0Z";
-      return '<path transform="translate(' + x + ' ' + y + ') rotate(' + (i * 7 % 13 - 6) + ') scale(' + scale + ')" d="' + d + '"/>';
-    }).join("") + "</g>";
+        ? "M-6 12V-44H-22V-56H-6V-74H6V-56H22V-44H6V12Z"
+        : "M-20 12V-40C-20 -66 20 -66 20 -40V12Z";
+      return '<path fill="' + fill + '" stroke="' + edge + '" stroke-width="1.5" transform="translate(' + x + ' ' + f(x).toFixed(1) +
+        ') rotate(' + [-3, 0, 3][i % 3] + ') scale(' + scale + ')" d="' + d + '"/>';
+    }).join("");
   }
   var fence = "";
-  for (var x = 0; x <= 1200; x += 34) fence += "M" + x + " 800V690l4-12 4 12V800Z";
+  for (var x = 0; x <= 1200; x += 34) fence += "M" + x + " 800V735l3-10 3 10V800Z";
   document.body.insertAdjacentHTML("afterbegin",
     '<svg id="yard" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
-    '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050307"/><stop offset=".75" stop-color="#2a0710"/></linearGradient>' +
-    '<radialGradient id="halo"><stop offset=".25" stop-color="#f3eded" stop-opacity=".35"/><stop offset="1" stop-color="#f3eded" stop-opacity="0"/></radialGradient></defs>' +
+    '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050307"/><stop offset=".75" stop-color="#2a0710"/></linearGradient></defs>' +
     '<rect width="1200" height="800" fill="url(#sky)"/>' +
-    '<circle cx="1010" cy="130" r="120" fill="url(#halo)"/><circle cx="1010" cy="130" r="42" fill="#e9dfe0"/>' +
-    '<path fill="#1c0a10" d="M0 600Q300 500 620 590T1200 560V800H0Z"/>' +
-    stones(590, .7, "#1c0a10", [120, 250, 420, 640, 830, 960, 1090]) +
-    '<path fill="#0d0508" d="M0 690Q350 620 700 690T1200 670V800H0Z"/>' +
-    stones(700, 1.25, "#0d0508", [70, 330, 500, 720, 900, 1150]) +
-    '<path stroke="#000" stroke-width="10" fill="none" d="M200 700Q215 560 195 450M205 560Q260 520 270 470M200 520Q150 490 140 430"/>' +
-    '<path fill="#000" d="' + fence + 'M0 715h1200v7H0Z"/></svg>' +
+    stones(back, .7, "#1c0a10", "#4a1c28", [90, 170, 300, 430, 790, 900, 1040, 1130]) +
+    hill(back, "#1c0a10") +
+    stones(front, 1, "#14070c", "#55212e", [60, 240, 350, 870, 990, 1140]) +
+    hill(front, "#0d0508") +
+    '<path stroke="#000" stroke-width="7" stroke-linecap="round" fill="none" d="M180 715Q192 620 178 545M184 625Q225 595 232 560M182 590Q145 570 138 530"/>' +
+    '<path fill="#000" d="' + fence + 'M0 750h1200v5H0Z"/></svg>' +
+    '<div id="moon" aria-hidden="true"></div>' +
     '<canvas id="rain" aria-hidden="true"></canvas>');
 
   var c = document.getElementById("rain"), g = c.getContext("2d"), drops = [];
