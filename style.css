@@ -155,3 +155,17 @@ body{background:transparent}
 
 @font-face{font-family:"Pirata One";src:url("PirataOne-Regular.ttf") format("truetype");font-display:swap}
 .filters .pill{font-family:"Pirata One",serif}
+
+#moon{background:
+  radial-gradient(circle at 32% 34%,rgba(150,55,0,.55) 0 9%,transparent 10%),
+  radial-gradient(circle at 66% 60%,rgba(150,55,0,.5) 0 14%,transparent 15%),
+  radial-gradient(circle at 40% 76%,rgba(150,55,0,.45) 0 6%,transparent 7%),
+  radial-gradient(circle at 70% 24%,rgba(150,55,0,.4) 0 5%,transparent 6%),
+  radial-gradient(circle at 38% 36%,#ffd27a,#ff8a1f 55%,#c44a00);
+  box-shadow:0 0 40px 14px rgba(255,120,20,.35),0 0 110px 45px rgba(255,90,0,.15)}
+#moon::before,#moon::after{content:"";position:absolute;aspect-ratio:2/1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'%3E%3Cpath d='M50 18L54 10L56 19Q75 2 100 12Q86 16 85 30Q76 22 70 33Q62 27 56 40L50 34L44 40Q38 27 30 33Q24 22 15 30Q14 16 0 12Q25 2 44 19L46 10Z'/%3E%3C/svg%3E") center/contain no-repeat}
+#moon::before{width:80%;top:36%;left:-12%}
+#moon::after{width:45%;top:14%;left:58%}
+
+.skills span,.tags span,.links .pill{font-family:"Pirata One",serif}
