@@ -124,7 +124,6 @@ button:focus-visible,.pill:focus-visible{outline-color:var(--red)}
 .avatar{filter:drop-shadow(0 0 16px rgba(196,0,29,.8))}
 .avatar .frame{background:var(--blood)}
 
-/* glass boxes */
 .glass{border-radius:20px;background:rgba(255,255,255,.04);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
   border:1px solid rgba(255,255,255,.25);outline:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 40px rgba(0,0,0,.45)}
 .glass::before{display:block}
@@ -133,8 +132,23 @@ button:focus-visible,.pill:focus-visible{outline-color:var(--red)}
 .shot,.tags span,.skills span{border-radius:12px;background:rgba(255,255,255,.07)}
 .filters .pill[aria-pressed="true"]{background:rgba(196,0,29,.65)}
 
-/* graveyard and rain */
 body{background:transparent}
 #yard,#rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #yard{z-index:-2}
 #rain{z-index:-1}
+
+.glass{border-radius:14px;background:linear-gradient(160deg,rgba(90,8,24,.38),rgba(12,2,6,.6));
+  border-color:rgba(196,0,29,.45);box-shadow:0 0 22px rgba(196,0,29,.18),0 16px 40px rgba(0,0,0,.5)}
+.glass::before{display:none}
+.pill,.go,.ghost{background:rgba(40,3,11,.6);border-color:rgba(196,0,29,.7)}
+.pill::before{display:none}
+.shot,.tags span,.skills span{background:rgba(20,2,7,.55);border-color:rgba(196,0,29,.45)}
+
+.proj h3{font-family:"Enchanted",serif;font-size:2.1rem}
+.aboutBox p,.pfpBox p{font-size:1.75rem}
+.proj p{font-size:1.55rem;line-height:1.35}
+.tags span,.skills span{font-size:1.3rem}
+.links .pill,.filters .pill,.social{font-size:1.45rem}
+
+#moon{position:fixed;z-index:-1;top:7vh;right:8vw;width:clamp(46px,7vw,100px);aspect-ratio:1;border-radius:50%;
+  background:#e9dfe0;box-shadow:0 0 40px 14px rgba(243,237,237,.2),0 0 110px 45px rgba(243,237,237,.08);pointer-events:none}
