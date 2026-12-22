@@ -1,6 +1,6 @@
 (function () {
   var TITLE = "My Portfolio";
-  var TAGLINE = "hi c:";
+  var TAGLINE = "";
   var ABOUT = "I've been making websites for about 2 years now and am experienced in the following coding languages:";
   var SKILLS = ["HTML", "CSS", "JavaScript", "Python"];
   var EMAIL = "pastel.bunni94@gmail.com";
