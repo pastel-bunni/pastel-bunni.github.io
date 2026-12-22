@@ -10,7 +10,7 @@
   var NAME_SUB = "";
 
   var SITES = [
-    { name: "My Portfolio", desc: "this is where you are right now :3", tags: ["HTML", "CSS", "JavaScript"], url: "https://pastel-bunni.github.io/", code: "https://github.com/pastel-bunni/pastel-bunni.github.io", img: "c8c12196ab55ce33d6216f248608ee68.jpg" },
+    { name: "My Portfolio", desc: "this is where you are right now :3", tags: ["HTML", "CSS", "JavaScript"], url: "https://pastel-bunni.github.io/", code: "https://github.com/pastel-bunni/pastel-bunni.github.io", img: "gothicredgy.jpg" },
     { name: "Gothic Band Website", type: "music", desc: "Gothic Band template site with tour dates, discography and merch sections.", tags: ["HTML", "CSS", "JavaScript"], url: "https://pastel-bunni.github.io/gothicbanddemo1/", code: "https://github.com/pastel-bunni/gothicbanddemo1", img: "gothicredlace.jpg" },
     { name: "Indie Band Website", type: "music", desc: "Indie band template site with tour dates, discography and merch sections.", tags: ["HTML", "CSS", "JavaScript"], url: "https://pastel-bunni.github.io/indiebanddemo1/", code: "https://github.com/pastel-bunni/indiebanddemo1", img: "indiesitewool.jpg" },
     { name: "Placeholder Place Website", type: "place", desc: "A website for a fictional coastal town village with a lighthouse, harbour and clifftop path, showing visitors what to do, where to eat and stay, and what's on.", tags: ["HTML", "CSS", "JavaScript"], url:"https://pastel-bunni.github.io/touristtowndemo1/", code: "https://github.com/pastel-bunni/touristtowndemo1", img: "wataa.jpg" },
