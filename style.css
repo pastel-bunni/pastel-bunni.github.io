@@ -177,3 +177,6 @@ body{background:transparent}
 
 .proj h3{font-size:1.9rem}
 .proj p{font-size:1.35rem;line-height:1.15;word-spacing:.05em}
+
+.glass,.pill{-webkit-backdrop-filter:none;backdrop-filter:none}
+body::after{display:none}
