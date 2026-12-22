@@ -10,7 +10,7 @@
   var NAME_SUB = "";
 
   var SITES = [
-    { name: "My Portfolio", desc: "this is where you are right now :3", tags: ["HTML", "CSS", "JavaScript"], url: "https://pastel-bunni.github.io/", code: "https://github.com/pastel-bunni/pastel-bunni.github.io", img: "gothicredgy.jpg" },
+    { name: "My Portfolio", desc: "this is where you are right now :3", tags: ["HTML", "CSS", "JavaScript"], url: "https://pastel-bunni.github.io/", code: "https://github.com/pastel-bunni/pastel-bunni.github.io", img: "c8c12196ab55ce33d6216f248608ee68.jpg" },
     { name: "Gothic Band Website", type: "music", desc: "Gothic Band template site with tour dates, discography and merch sections.", tags: ["HTML", "CSS", "JavaScript"], url: "https://pastel-bunni.github.io/gothicbanddemo1/", code: "https://github.com/pastel-bunni/gothicbanddemo1", img: "gothicredlace.jpg" },
     { name: "Indie Band Website", type: "music", desc: "Indie band template site with tour dates, discography and merch sections.", tags: ["HTML", "CSS", "JavaScript"], url: "https://pastel-bunni.github.io/indiebanddemo1/", code: "https://github.com/pastel-bunni/indiebanddemo1", img: "indiesitewool.jpg" },
     { name: "Placeholder Place Website", type: "place", desc: "A website for a fictional coastal town village with a lighthouse, harbour and clifftop path, showing visitors what to do, where to eat and stay, and what's on.", tags: ["HTML", "CSS", "JavaScript"], url:"https://pastel-bunni.github.io/touristtowndemo1/", code: "https://github.com/pastel-bunni/touristtowndemo1", img: "wataa.jpg" },
@@ -109,6 +109,7 @@
     });
   });
 })();
+
 (function () {
   function back(x) { return 610 + 22 * Math.sin(x / 170); }
   function front(x) { return 705 + 16 * Math.sin(x / 230 + 2); }
@@ -145,19 +146,22 @@
   function size() {
     c.width = innerWidth; c.height = innerHeight;
     drops = [];
-    for (var i = 0; i < innerWidth / 3; i++) drops.push({ x: Math.random() * c.width, y: Math.random() * c.height, v: 12 + Math.random() * 9 });
+    for (var i = 0; i < innerWidth / 6; i++) drops.push({ x: Math.random() * c.width, y: Math.random() * c.height, v: 12 + Math.random() * 9 });
   }
-  function draw() {
+  var last = 0;
+  function draw(now) {
+    requestAnimationFrame(draw);
+    if (now - last < 32) return; // about 30 frames a second
+    last = now || 0;
     g.clearRect(0, 0, c.width, c.height);
     g.strokeStyle = "rgba(200,210,230,.45)";
     g.beginPath();
     drops.forEach(function (d) {
       g.moveTo(d.x, d.y); g.lineTo(d.x - d.v / 4, d.y + d.v * 1.7);
-      d.y += d.v; d.x -= d.v / 5;
+      d.y += d.v * 2; d.x -= d.v / 2.5;
       if (d.y > c.height) { d.y = -36; d.x = Math.random() * (c.width + 250); }
     });
     g.stroke();
-    requestAnimationFrame(draw);
   }
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     size(); addEventListener("resize", size); draw();
