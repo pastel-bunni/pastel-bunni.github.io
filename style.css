@@ -122,4 +122,4 @@ button:focus-visible,.pill:focus-visible{outline-color:var(--red)}
 .pfpBox .sub,footer,.soon{font-size:1.1rem}
 .mailpill{font-size:1.8rem}
 .avatar{filter:drop-shadow(0 0 16px rgba(196,0,29,.8))}
-.avatar .frame{background:var(--red)}
+.avatar .frame{background:var(--blood)}
