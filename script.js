@@ -109,7 +109,6 @@
     });
   });
 })();
-
 (function () {
   function back(x) { return 610 + 22 * Math.sin(x / 170); }
   function front(x) { return 705 + 16 * Math.sin(x / 230 + 2); }
@@ -146,16 +145,16 @@
   function size() {
     c.width = innerWidth; c.height = innerHeight;
     drops = [];
-    for (var i = 0; i < innerWidth / 12; i++) drops.push({ x: Math.random() * c.width, y: Math.random() * c.height, v: 6 + Math.random() * 5 });
+    for (var i = 0; i < innerWidth / 3; i++) drops.push({ x: Math.random() * c.width, y: Math.random() * c.height, v: 12 + Math.random() * 9 });
   }
   function draw() {
     g.clearRect(0, 0, c.width, c.height);
-    g.strokeStyle = "rgba(200,210,230,.3)";
+    g.strokeStyle = "rgba(200,210,230,.45)";
     g.beginPath();
     drops.forEach(function (d) {
-      g.moveTo(d.x, d.y); g.lineTo(d.x - 2, d.y + 14);
-      d.y += d.v; d.x -= d.v / 7;
-      if (d.y > c.height) { d.y = -14; d.x = Math.random() * (c.width + 100); }
+      g.moveTo(d.x, d.y); g.lineTo(d.x - d.v / 4, d.y + d.v * 1.7);
+      d.y += d.v; d.x -= d.v / 5;
+      if (d.y > c.height) { d.y = -36; d.x = Math.random() * (c.width + 250); }
     });
     g.stroke();
     requestAnimationFrame(draw);
