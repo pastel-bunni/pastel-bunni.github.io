@@ -109,3 +109,52 @@
     });
   });
 })();
+
+/* graveyard background with light rain */
+(function () {
+  function stones(y, scale, fill, xs) {
+    return '<g fill="' + fill + '">' + xs.map(function (x, i) {
+      var d = i % 3 === 1
+        ? "M-8 0V-60H-30V-78H-8V-102H8V-78H30V-60H8V0Z"
+        : "M-28 0V-55Q-28 -88 0 -88Q28 -88 28 -55V0Z";
+      return '<path transform="translate(' + x + ' ' + y + ') rotate(' + (i * 7 % 13 - 6) + ') scale(' + scale + ')" d="' + d + '"/>';
+    }).join("") + "</g>";
+  }
+  var fence = "";
+  for (var x = 0; x <= 1200; x += 34) fence += "M" + x + " 800V690l4-12 4 12V800Z";
+  document.body.insertAdjacentHTML("afterbegin",
+    '<svg id="yard" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
+    '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050307"/><stop offset=".75" stop-color="#2a0710"/></linearGradient>' +
+    '<radialGradient id="halo"><stop offset=".25" stop-color="#f3eded" stop-opacity=".35"/><stop offset="1" stop-color="#f3eded" stop-opacity="0"/></radialGradient></defs>' +
+    '<rect width="1200" height="800" fill="url(#sky)"/>' +
+    '<circle cx="1010" cy="130" r="120" fill="url(#halo)"/><circle cx="1010" cy="130" r="42" fill="#e9dfe0"/>' +
+    '<path fill="#1c0a10" d="M0 600Q300 500 620 590T1200 560V800H0Z"/>' +
+    stones(590, .7, "#1c0a10", [120, 250, 420, 640, 830, 960, 1090]) +
+    '<path fill="#0d0508" d="M0 690Q350 620 700 690T1200 670V800H0Z"/>' +
+    stones(700, 1.25, "#0d0508", [70, 330, 500, 720, 900, 1150]) +
+    '<path stroke="#000" stroke-width="10" fill="none" d="M200 700Q215 560 195 450M205 560Q260 520 270 470M200 520Q150 490 140 430"/>' +
+    '<path fill="#000" d="' + fence + 'M0 715h1200v7H0Z"/></svg>' +
+    '<canvas id="rain" aria-hidden="true"></canvas>');
+
+  var c = document.getElementById("rain"), g = c.getContext("2d"), drops = [];
+  function size() {
+    c.width = innerWidth; c.height = innerHeight;
+    drops = [];
+    for (var i = 0; i < innerWidth / 12; i++) drops.push({ x: Math.random() * c.width, y: Math.random() * c.height, v: 6 + Math.random() * 5 });
+  }
+  function draw() {
+    g.clearRect(0, 0, c.width, c.height);
+    g.strokeStyle = "rgba(200,210,230,.3)";
+    g.beginPath();
+    drops.forEach(function (d) {
+      g.moveTo(d.x, d.y); g.lineTo(d.x - 2, d.y + 14);
+      d.y += d.v; d.x -= d.v / 7;
+      if (d.y > c.height) { d.y = -14; d.x = Math.random() * (c.width + 100); }
+    });
+    g.stroke();
+    requestAnimationFrame(draw);
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    size(); addEventListener("resize", size); draw();
+  }
+})();
