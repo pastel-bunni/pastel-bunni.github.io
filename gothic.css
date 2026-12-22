@@ -1,0 +1,32 @@
+@font-face{font-family:"Blackletter";src:url("blackletter.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Enchanted";src:url("enchanted.otf") format("opentype");font-display:swap}
+:root{--red:#c4001d;--blood:#6e0010;--bone:#f3eded}
+html{background:#000}
+body{font-family:"Enchanted",serif;font-size:1.25rem;letter-spacing:.02em;color:var(--bone);
+  background:radial-gradient(ellipse 90% 55% at 50% 0,#4a000b 0,#000 75%) fixed #000}
+body,.go,.ghost,.pill{text-shadow:0 1px 2px #000}
+h1,h2,.proj h3{font-family:"Blackletter",serif;font-weight:400;letter-spacing:0}
+h1,h2{color:var(--bone);text-shadow:3px 3px 0 var(--blood),0 0 24px rgba(196,0,29,.8)}
+h1{font-size:clamp(3rem,10vw,6rem);line-height:1.1}
+h2{font-size:clamp(2.4rem,6vw,3.4rem)}
+h2::after{content:"";display:block;width:160px;height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.lede{font-size:1.6rem}
+.glass{border-radius:4px;background:#0a0000;border:1px solid var(--blood);outline:1px solid #3a0008;outline-offset:4px;box-shadow:0 16px 40px #000}
+.glass::before{display:none}
+.pill,.go,.ghost{border-radius:3px;background:#000;border:1px solid var(--red);color:var(--bone);font-weight:400;box-shadow:none}
+.links .pill,.filters .pill,.social{font-size:1.2rem}
+.pill::before,.go::before,.ghost::before{display:none}
+.pill:hover,.go:hover:not(:disabled),.ghost:hover:not(:disabled){background:var(--blood);border-color:var(--red);box-shadow:0 0 18px rgba(196,0,29,.6)}
+.filters .pill[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+button:focus-visible,.pill:focus-visible{outline-color:var(--red)}
+.proj{gap:12px}
+.proj:hover,.proj.pick{border-color:var(--red);box-shadow:0 0 28px rgba(196,0,29,.55)}
+.proj h3{font-size:1.6rem;line-height:1.2}
+.proj p{font-size:1.25rem}
+.shot{border-radius:2px;background:#140003;border:1px solid var(--blood)}
+.tags span,.skills span{border-radius:2px;border-color:var(--blood);background:#1c0005;font-size:1.05rem}
+.aboutBox p,.pfpBox p{font-size:1.4rem}
+.pfpBox .sub,footer,.soon{font-size:1.1rem}
+.mailpill{font-size:1.8rem}
+.avatar{filter:drop-shadow(0 0 16px rgba(196,0,29,.8))}
+.avatar .frame{background:var(--red)}
