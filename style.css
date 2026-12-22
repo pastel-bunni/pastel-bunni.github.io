@@ -171,3 +171,6 @@ body{background:transparent}
 .skills span,.tags span,.links .pill{font-family:"Pirata One",serif}
 
 #moon{background:#e9dfe0;box-shadow:0 0 40px 14px rgba(243,237,237,.2),0 0 110px 45px rgba(243,237,237,.08)}
+
+.proj h3{word-spacing:.25em}
+.proj p,.aboutBox p,.pfpBox p{word-spacing:.15em}
