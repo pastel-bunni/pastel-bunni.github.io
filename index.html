@@ -95,9 +95,16 @@ footer p{margin:18px 0 0}
 .proj[hidden]{display:none}
 .proj.show{animation:show .4s ease-out}
 @keyframes show{from{opacity:0;transform:scale(.9)}}
+.glass, .ghost, .pill{
+  background:rgba(70,10,45,.5);
+}
+.glass{
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+/* soft shadow instead of an outline */
 body{
-  -webkit-text-stroke:3px #5a0f3c;
-  paint-order:stroke fill;
+  text-shadow:0 1px 3px rgba(60,0,35,.9);
 }
 </style>
 </head>
