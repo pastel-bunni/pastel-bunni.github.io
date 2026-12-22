@@ -174,3 +174,6 @@ body{background:transparent}
 
 .proj h3{word-spacing:.25em}
 .proj p,.aboutBox p,.pfpBox p{word-spacing:.15em}
+
+.proj h3{font-size:1.9rem}
+.proj p{font-size:1.35rem;line-height:1.15;word-spacing:.05em}
