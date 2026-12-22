@@ -152,3 +152,6 @@ body{background:transparent}
 
 #moon{position:fixed;z-index:-1;top:7vh;right:8vw;width:clamp(46px,7vw,100px);aspect-ratio:1;border-radius:50%;
   background:#e9dfe0;box-shadow:0 0 40px 14px rgba(243,237,237,.2),0 0 110px 45px rgba(243,237,237,.08);pointer-events:none}
+
+@font-face{font-family:"Pirata One";src:url("PirataOne-Regular.ttf") format("truetype");font-display:swap}
+.filters .pill{font-family:"Pirata One",serif}
