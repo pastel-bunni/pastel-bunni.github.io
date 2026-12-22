@@ -146,7 +146,7 @@
   function size() {
     c.width = innerWidth; c.height = innerHeight;
     drops = [];
-    for (var i = 0; i < innerWidth / 6; i++) drops.push({ x: Math.random() * c.width, y: Math.random() * c.height, v: 12 + Math.random() * 9 });
+    for (var i = 0; i < innerWidth / 14; i++) drops.push({ x: Math.random() * c.width, y: Math.random() * c.height, r: 1 + Math.random() * 2.5, v: .5 + Math.random() * .8, s: Math.random() * 6.28 });
   }
   var last = 0;
   function draw(now) {
@@ -154,14 +154,14 @@
     if (now - last < 32) return; // about 30 frames a second
     last = now || 0;
     g.clearRect(0, 0, c.width, c.height);
-    g.strokeStyle = "rgba(200,210,230,.45)";
+    g.fillStyle = "rgba(255,255,255,.75)";
     g.beginPath();
     drops.forEach(function (d) {
-      g.moveTo(d.x, d.y); g.lineTo(d.x - d.v / 4, d.y + d.v * 1.7);
-      d.y += d.v * 2; d.x -= d.v / 2.5;
-      if (d.y > c.height) { d.y = -36; d.x = Math.random() * (c.width + 250); }
+      g.moveTo(d.x + d.r, d.y); g.arc(d.x, d.y, d.r, 0, 6.29);
+      d.s += .02; d.y += d.v; d.x += Math.sin(d.s) * .4; // gentle sway
+      if (d.y > c.height + 4) { d.y = -4; d.x = Math.random() * c.width; }
     });
-    g.stroke();
+    g.fill();
   }
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     size(); addEventListener("resize", size); draw();
