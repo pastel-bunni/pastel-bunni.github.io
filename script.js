@@ -4,7 +4,7 @@
   var ABOUT = "I've been making websites for about 2 years now and am experienced in the following coding languages:";
   var SKILLS = ["HTML", "CSS", "JavaScript", "Python"];
   var EMAIL = "pastel.bunni94@gmail.com";
-  var PROFILE = "image_2026-12-22_123010232.png";
+  var PROFILE = "06+ATL+Promos-491 (1)(1)(1).png";
   var SHAPE = "gravestone";
   var NAME = "^this is my favourite wrestler^";
   var NAME_SUB = "";
