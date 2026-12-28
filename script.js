@@ -105,6 +105,25 @@
   $("grid").innerHTML = SITES.filter(isTemplate).map(card).join("");
   $("mine").innerHTML = SITES.filter(function (s) { return !isTemplate(s); }).map(card).join("");
 
+  // play the closing animation before the section actually hides
+  document.querySelectorAll(".group").forEach(function (group) {
+    var timer;
+    group.querySelector("summary").addEventListener("click", function (e) {
+      if (!group.open || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      e.preventDefault();
+      if (group.classList.contains("closing")) { // clicked again: stay open
+        clearTimeout(timer);
+        group.classList.remove("closing");
+        return;
+      }
+      group.classList.add("closing");
+      timer = setTimeout(function () {
+        group.open = false;
+        group.classList.remove("closing");
+      }, 400);
+    });
+  });
+
   var buttons = document.querySelectorAll("[data-filter]");
   buttons.forEach(function (button) {
     button.addEventListener("click", function () {
