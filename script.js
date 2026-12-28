@@ -93,20 +93,24 @@
     $("mail").textContent = EMAIL;
   }
 
-  $("grid").innerHTML = SITES.map(function (s, i) {
+  function card(s) {
     var shot = s.img ? '<img src="' + esc(s.img) + '" alt="' + esc(s.name) + ' screenshot">' : esc(s.name);
     var live = s.url ? '<a class="pill" href="' + esc(s.url) + '" target="_blank" rel="noopener">Visit site</a>' : '<span class="soon">Link coming soon</span>';
     var code = s.code ? '<a class="pill" href="' + esc(s.code) + '" target="_blank" rel="noopener">View code</a>' : '';
-    return '<article data-type="' + (s.type || "") + '" class="proj glass" id="proj' + i + '"><div class="shot">' + shot + '</div><h3>' + esc(s.name) + '</h3><p>' + esc(s.desc) + '</p>' +
+    return '<article data-type="' + (s.type || "") + '" class="proj glass"><div class="shot">' + shot + '</div><h3>' + esc(s.name) + '</h3><p>' + esc(s.desc) + '</p>' +
       '<div class="tags">' + s.tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + '</div><div class="links">' + live + code + '</div></article>';
-  }).join("");
+  }
+  function isTemplate(s) { return ["music", "place", "event", "business"].indexOf(s.type) !== -1; }
+
+  $("grid").innerHTML = SITES.filter(isTemplate).map(card).join("");
+  $("mine").innerHTML = SITES.filter(function (s) { return !isTemplate(s); }).map(card).join("");
 
   var buttons = document.querySelectorAll("[data-filter]");
   buttons.forEach(function (button) {
     button.addEventListener("click", function () {
       var want = button.dataset.filter;
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === button); });
-      document.querySelectorAll(".proj").forEach(function (card) {
+      document.querySelectorAll("#grid .proj").forEach(function (card) {
         card.hidden = want !== "all" && card.dataset.type !== want;
         card.classList.remove("show");
         void card.offsetWidth;
