@@ -200,10 +200,19 @@ body::after{display:none}
   .proj:hover,.pill:hover{transform:none}
 }
 
-.group{margin-top:28px}
-.group summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:22px}
+.group{max-width:1280px;margin-top:22px}
+.group summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;
+  max-width:780px;margin:0 auto 22px;padding:22px 16px;border-radius:14px;border:1px solid rgba(196,0,29,.45);
+  background:linear-gradient(160deg,rgba(90,8,24,.38),rgba(12,2,6,.6));box-shadow:0 0 22px rgba(196,0,29,.18);
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
 .group summary::-webkit-details-marker{display:none}
-.group summary h3{margin:0;font-family:"Blackletter",serif;font-weight:400;font-size:clamp(1.8rem,5vw,2.4rem)}
-.group .toggle{width:auto;height:42px;padding:0 24px;font-size:1.45rem;font-family:"Pirata One",serif}
-.toggle::after{content:"Expand"}
-.group[open] .toggle::after{content:"Close"}
+.group summary:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 0 30px rgba(196,0,29,.55)}
+.group summary:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.group summary h3{margin:0;font-family:"Pirata One",serif;font-weight:400;font-size:clamp(2rem,6vw,2.8rem);line-height:1.1;letter-spacing:.04em}
+.group .toggle{width:auto;height:44px;padding:0 24px;font-size:1.45rem;font-family:"Pirata One",serif;animation:pulse 2s ease-in-out infinite}
+.toggle::after{content:"Click to expand"}
+.group[open] .toggle::after{content:"Click to close"}
+.group[open] .filters,.group[open] .grid{animation:unfold .5s ease-out}
+@keyframes pulse{50%{box-shadow:0 0 18px rgba(196,0,29,.85)}}
+@keyframes unfold{from{opacity:0;transform:translateY(-18px)}}
+@media (hover:none){.group summary:hover{transform:none}}
