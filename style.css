@@ -216,3 +216,6 @@ body::after{display:none}
 @keyframes pulse{50%{box-shadow:0 0 18px rgba(196,0,29,.85)}}
 @keyframes unfold{from{opacity:0;transform:translateY(-18px)}}
 @media (hover:none){.group summary:hover{transform:none}}
+.group.closing .filters,.group.closing .grid{animation:fold .4s ease-in forwards}
+.group.closing .toggle::after{content:"Click to expand"}
+@keyframes fold{to{opacity:0;transform:translateY(-18px)}}
