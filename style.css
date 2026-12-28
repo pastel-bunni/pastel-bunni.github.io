@@ -199,3 +199,11 @@ body::after{display:none}
 @media (hover:none){
   .proj:hover,.pill:hover{transform:none}
 }
+
+.group{margin-top:28px}
+.group summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:22px}
+.group summary::-webkit-details-marker{display:none}
+.group summary h3{margin:0;font-family:"Blackletter",serif;font-weight:400;font-size:clamp(1.8rem,5vw,2.4rem)}
+.group .toggle{width:auto;height:42px;padding:0 24px;font-size:1.45rem;font-family:"Pirata One",serif}
+.toggle::after{content:"Expand"}
+.group[open] .toggle::after{content:"Close"}
